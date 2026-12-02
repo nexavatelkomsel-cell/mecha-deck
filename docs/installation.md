@@ -1,6 +1,6 @@
 # Agent installation
 
-Dokumentasi resmi untuk jalur ChatGPT/Microsoft Copilot diperiksa 2026-12-01. Menu, paket, izin workspace dapat berubah; periksa sumber terkait. Untuk outline melalui chat, ikuti [langkah pemula README](../README.md#mulai-di-sini-tanpa-terminal); referensi teks bukan instalasi executable. Untuk instalasi native/runtime lokal, tinjau kode lalu salin kit lengkap (SKILL.md, Python, catalog, HTML, styles, assets, docs) ke folder skill pilihan. Jangan salin virtual environment/cache browser. Ikuti [setup runtime README](../README.md#quickstart), termasuk Chromium. Tiap salinan runtime menggunakan aset dari lokasinya sendiri.
+Official documentation for the ChatGPT/Microsoft Copilot routes was checked on 2026-12-01. Menus, plans and workspace permissions can change; check the linked sources. To get an outline through chat, follow the [README beginner steps](../README.md#start-here-no-terminal-needed); text reference material is not an executable installation. For a native/local runtime installation, review the code, then copy the complete kit (SKILL.md, Python, catalog, HTML, styles, assets, docs) into your chosen skill folder. Do not copy the virtual environment/browser cache. Follow the [README runtime setup](../README.md#quickstart), including Chromium. Each runtime copy uses the assets from its own location.
 
 ## Claude Code: native skill
 
@@ -22,45 +22,45 @@ Sources: [Skills](https://developers.openai.com/codex/skills/), [CLI](https://de
 
 ## ChatGPT: distinguish surfaces
 
-Untuk pemula, ikuti [langkah ChatGPT di README](../README.md#2-chatgpt-gunakan-sebagai-panduan-project). Prasyarat: browser, akun masuk, teks panduan yang boleh dibagikan. Tidak perlu terminal untuk outline.
+Beginners should follow the [ChatGPT steps in the README](../README.md#2-chatgpt-use-it-as-a-project-guide). You need: a browser, a signed-in account and guide text you are allowed to share. No terminal is needed for an outline.
 
-1. Buat Project, lalu buka **••• > Project settings > Instructions** untuk aturan perilaku. Tambahkan `SKILL.md` dan `docs/templates.md` sebagai referensi. Batas per 2026-12-01: Free 5 file per Project dan 3 unggahan per hari; Go/Plus 25; Pro/Business/Enterprise/Edu 40. Bila format ditolak, salin-tempel teks; jangan menganggap link Markdown ikut mengunggah file.
-2. Kirim prompt awal persis dari README. Hasil awal yang dituju: pertanyaan kebutuhan dan outline, bukan klaim PDF siap. Jika memakai chat biasa, berikan ulang instruksi dan referensi pada percakapan baru.
-3. Setelah outline disetujui, tentukan jalur eksekusi. Untuk menjalankan CLI dibutuhkan kit lengkap, Python, dependensi dan Chromium sesuai [Quickstart](../README.md#quickstart), di lingkungan yang benar-benar dapat diakses alat. Path laptop dalam chat bukan akses filesystem.
+1. Create a Project, then open **••• > Project settings > Instructions** for the behaviour rules. Add `SKILL.md` and `docs/templates.md` as references. Limits as of 2026-12-01: Free 5 files per Project and 3 uploads per day; Go/Plus 25; Pro/Business/Enterprise/Edu 40. If the format is rejected, copy and paste the text; do not assume Markdown links upload the linked files too.
+2. Send the exact starter prompt from the README. The expected first result is questions about your needs and an outline, not a claim that a PDF is ready. If you use a normal chat, give the instructions and references again in each new conversation.
+3. After the outline is approved, decide how it will be executed. Running the CLI needs the complete kit, Python, dependencies and Chromium as described in [Quickstart](../README.md#quickstart), in an environment the tools can really access. A laptop path typed into chat is not filesystem access.
 
-Project instructions bukan skill native. Skills native ChatGPT (Plugins > Skills) per 2026-12-01 hanya untuk pengguna Business/Enterprise/Healthcare/Edu yang memenuhi syarat; unggahan dipindai dan format yang diterima tidak dirinci, jadi jangan menganggap `SKILL.md`/ZIP ini diterima. Chat standar belum menjalankan skrip plugin. Sumber [Build skills](https://learn.chatgpt.com/docs/build-skills) membedakan standalone skills pada desktop/Codex dari skills dalam plugin untuk Chat/Work. Ikuti discovery/packaging permukaan tersebut bila tersedia; repo ini bukan paket plugin ChatGPT dan ZIP GitHub bukan installer universal. Jangan menerapkan sintaks Codex ke chat biasa.
+Project instructions are not a native skill. Native ChatGPT Skills (Plugins > Skills) are, as of 2026-12-01, only for eligible Business/Enterprise/Healthcare/Edu users; uploads are scanned and the accepted formats are not specified, so do not assume this `SKILL.md`/ZIP will be accepted. Standard chat does not yet run plugin scripts. The [Build skills](https://learn.chatgpt.com/docs/build-skills) source distinguishes standalone skills on desktop/Codex from skills inside plugins for Chat/Work. Follow that surface's discovery/packaging where available; this repository is not a ChatGPT plugin package and the GitHub ZIP is not a universal installer. Do not apply Codex syntax to normal chat.
 
-Custom GPT bukan jalur pemula: pembuatan GPT baru tidak tersedia di akun personal (Free/Go/Plus/Pro), dan GPT dijadwalkan pensiun 11 Desember 2026 dengan migrasi ke plugins. Pada GPT lama yang masih dapat diedit, aturan perilaku masuk **Instructions**, file referensi masuk **Knowledge**, bukan lingkungan Python. Periksa sumber resmi sebelum mengikuti panduan lama.
+A Custom GPT is not a beginner route: creating new GPTs is not available on personal accounts (Free/Go/Plus/Pro), and GPTs are scheduled to be retired on 11 December 2026 with migration to plugins. In older GPTs that can still be edited, behaviour rules go in **Instructions** and reference files go in **Knowledge**, which is not a Python environment. Check the official sources before following older guides.
 
-Unggah `SKILL.md` saja tidak memasang Python/Chromium, tidak membawa CSS/SVG, tidak membuktikan render berhasil. Bila alat tidak tersedia, lanjutkan outline/draf teks atau minta operator menjalankan CLI lokal. Output runtime MechaDeck HTML/PDF, bukan PPTX.
+Uploading only `SKILL.md` does not install Python/Chromium, does not bring the CSS/SVG files and does not prove rendering worked. If the tools are not available, continue with the outline/text draft or ask an operator to run the local CLI. MechaDeck runtime output is HTML/PDF, not PPTX.
 
 Sources: [Projects](https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt), [GPT Knowledge](https://help.openai.com/en/articles/8843948-knowledge-in-gpts), [Codex skills](https://developers.openai.com/codex/skills/).
 
-## Microsoft Copilot: panduan manual
+## Microsoft Copilot: manual guide
 
-Cakupan dibedakan agar tidak salah produk:
+The products are listed separately so you do not mix them up:
 
-- **Consumer/akun pribadi:** Microsoft Copilot untuk percakapan pribadi; gunakan langkah salin-tempel di [README](../README.md#3-microsoft-copilot-gunakan-panduan-di-chat). Sumber yang diperiksa tidak menyediakan proses instalasi native `SKILL.md` consumer yang dapat dipastikan. Panduan ini tidak mengklaim fitur itu tersedia maupun memasang ZIP sebagai skill.
-- **Microsoft 365 Copilot akun kerja/sekolah:** chat dan integrasi Microsoft 365 mengikuti lisensi serta kebijakan organisasi. Lampiran adalah konteks, bukan pemasangan skill atau izin menjalankan kode.
-- **GitHub Copilot:** produk coding terpisah; bukan menu atau akun yang dimaksud langkah consumer/Microsoft 365 di sini. Tidak dicakup instalasinya dalam panduan ini.
+- **Consumer/personal account:** Microsoft Copilot for personal conversations; use the copy-and-paste steps in the [README](../README.md#3-microsoft-copilot-use-the-guide-in-chat). The sources checked do not provide a native consumer `SKILL.md` installation that can be confirmed. This guide does not claim that such a feature exists and does not install a ZIP as a skill.
+- **Microsoft 365 Copilot with a work/school account:** chat and Microsoft 365 integrations follow your licence and your organisation's policies. Attachments are context, not a skill installation or permission to run code.
+- **GitHub Copilot:** a separate coding product; not the menu or account meant by the consumer/Microsoft 365 steps here. Its installation is not covered in this guide.
 
-### Akun pribadi: salin-tempel tanpa instalasi
+### Personal account: copy and paste, no installation
 
-1. Buka Microsoft Copilot melalui tautan pada [panduan memulai resmi](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-chat), masuk dengan akun pribadi, mulai chat baru. Halaman itu ditujukan untuk Microsoft 365 Copilot Chat; jangan menganggap data/fitur kerja ikut tersedia. Per 2026-12-01 perbandingan resmi Copilot gratis tidak mencantumkan unggah file atau skills.
-2. Salin teks `SKILL.md` serta `docs/templates.md` dari GitHub ke chat, beri label nama file; pecah pesan bila perlu. Jangan menempel path laptop dan berharap folder terbaca. Jangan kirim informasi rahasia.
-3. Kirim prompt awal persis dari README. Periksa hasil: pertanyaan kebutuhan, outline 5 slide, ID dari panduan. Minta AI menyatakan bagian yang tidak terbaca; kirim ulang bagian itu bila perlu.
-4. Setujui outline lalu minta draf isi. Untuk render HTML/PDF MechaDeck, gunakan operator/runtime lokal; chat ini tidak membuktikan Python atau Chromium telah berjalan. Panduan perlu diberikan ulang bila konteks chat baru tidak memuatnya.
+1. Open Microsoft Copilot using the link in the [official getting-started guide](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-chat), sign in with your personal account and start a new chat. That page is written for Microsoft 365 Copilot Chat; do not assume work data/features are also available. As of 2026-12-01 the official comparison for free Copilot does not list file upload or skills.
+2. Copy the text of `SKILL.md` and `docs/templates.md` from GitHub into the chat, labelled with the file names; split it into several messages if needed. Do not paste a laptop path and expect the folder to be read. Do not send confidential information.
+3. Send the exact starter prompt from the README. Check the result: questions about your needs, a 5-slide outline and IDs from the guide. Ask the AI to say which parts it could not read; send those parts again if needed.
+4. Approve the outline, then ask for draft content. To render MechaDeck HTML/PDF, use an operator/the local runtime; this chat does not prove that Python or Chromium has run. You need to give the guide again if a new chat does not contain it.
 
-Jalur consumer sengaja memakai salin-tempel: tidak mengasumsikan menu lampiran, dukungan `.md`/ZIP, atau batas file yang sama di setiap akun.
+The consumer route deliberately uses copy and paste: it does not assume an attachment menu, `.md`/ZIP support or the same file limits on every account.
 
-### Microsoft 365 Copilot: lampiran bila tersedia
+### Microsoft 365 Copilot: attachments where available
 
-1. Masuk ke Copilot Chat memakai akun Microsoft 365 kerja/sekolah yang diizinkan organisasi. Periksa [lisensi akun](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have); fitur, batas, dan rollout dapat berbeda. Tidak perlu membeli paket hanya untuk mengikuti jalur outline salin-tempel.
-2. Pada kotak **Message Copilot**, pilih **+ > Upload images and files** menurut [panduan menambahkan konten](https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts). Pilih dokumen referensi publik yang diterima antarmuka. Jika `SKILL.md`/`docs/templates.md` ditolak, salin-tempel teksnya seperti jalur akun pribadi. Jangan mengasumsikan semua ekstensi atau ZIP diterima.
-3. Tulis aturan perilaku di pesan: `Ikuti panduan MechaDeck yang saya berikan; jangan mengarang data atau mengklaim eksekusi tanpa hasil alat.` Kirim prompt awal README. Hasil pertama tetap outline, bukan deck yang sudah diverifikasi.
-4. Jika menu hilang, ikuti kebijakan admin atau gunakan teks publik yang diperbolehkan; jangan mencoba melewati pembatasan organisasi. Untuk HTML/PDF MechaDeck, jalankan runtime lengkap di lingkungan berizin lalu periksa hasilnya.
+1. Sign in to Copilot Chat with a Microsoft 365 work/school account that your organisation allows. Check your [account licence](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have); features, limits and rollout can differ. You do not need to buy a plan just to follow the copy-and-paste outline route.
+2. In the **Message Copilot** box, choose **+ > Upload images and files** as described in the [guide to adding content](https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts). Choose public reference documents that the interface accepts. If `SKILL.md`/`docs/templates.md` is rejected, copy and paste its text as in the personal-account route. Do not assume every file extension or ZIP is accepted.
+3. Write the behaviour rules in your message: `Follow the MechaDeck guide I provide; do not make up data or claim execution without tool output.` Send the README starter prompt. The first result is still an outline, not a verified deck.
+4. If the menu is missing, follow your admin's policy or use public text you are allowed to share; do not try to bypass organisational restrictions. For MechaDeck HTML/PDF, run the complete runtime in a permitted environment and then check the result.
 
-Dokumen lampiran bukan skill executable; tidak otomatis mendaftarkan `/mecha-deck`, memasang dependensi, atau membuka filesystem lokal. Kemampuan PowerPoint Microsoft 365 tersendiri tidak mengubah batas MechaDeck: ekspor runtime hanya HTML/PDF, bukan PPTX. Panduan Microsoft di atas diperiksa 2026-12-01; nama produk/menu sedang berubah, ikuti layar dan pemberitahuan akun.
+An attached document is not an executable skill; it does not automatically register `/mecha-deck`, install dependencies or open the local filesystem. Microsoft 365's own PowerPoint capabilities do not change MechaDeck's limits: runtime export is HTML/PDF only, not PPTX. The Microsoft guidance above was checked on 2026-12-01; product and menu names are changing, so follow what your screen and account notices show.
 
 ## Hermes: active-profile skill
 
