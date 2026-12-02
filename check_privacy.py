@@ -19,7 +19,13 @@ URLS = {
  'https://hermes-agent.nousresearch.com/docs/user-guide/features/skills',
  'https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files',
  'https://hermes-agent.nousresearch.com/docs/llms.txt',
+ 'https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-chat',
+ 'https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have',
+ 'https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts',
 }
+def strip_citations(text):
+    return re.sub(r'https?://[^\s<>\"\x27)]+|git@github\.com:[^\s<>\"\x27)]+',
+                  lambda m:'' if m[0] in URLS else m[0],text)
 def secret_like(text):
     # Generic rules only; never embed original-value fixtures, even encoded.
     return bool(re.search(r'-----begin [a-z ]*private key-----|(?:api[_-]?key|access[_-]?token|password)\s*[:=]\s*["\x27][^"\x27\s]{12,}["\x27]', text, re.I))
@@ -28,6 +34,11 @@ def main():
     assert secret_like('password = ' + chr(34) + 'synthetic-test-value' + chr(34))
     assert secret_like('-----BEGIN ' + 'PRIVATE KEY-----')
     assert not secret_like('Fictional workshop')
+    for url in URLS:
+        assert strip_citations('(' + url + ')') == '()'
+        for altered in (url + '/extra', url + '?extra=1', url.replace('copilot', 'not-copilot')):
+            if altered != url:
+                assert strip_citations(altered) == altered
     failures=[]; count=pdfs=images=0
     for path in ROOT.rglob('*'):
         if not path.is_file():continue
@@ -46,8 +57,7 @@ def main():
             assert data.startswith(b'\x89PNG\r\n\x1a\n'),rel
         text=data.decode('utf-8',errors='ignore')
         # Remove only complete exact citations. A suffix/query or another URL still fails.
-        text=re.sub(r'https?://[^\s<>\"\x27)]+|git@github\.com:[^\s<>\"\x27)]+',
-                    lambda m:'' if m[0] in URLS else m[0],text)
+        text=strip_citations(text)
         text=text.casefold()
         if rel.as_posix()=='check_privacy.py':text=re.sub(r'/(?:opt/data|home)/','',text)
         if secret_like(text):failures.append(str(rel)+': secret-like material')

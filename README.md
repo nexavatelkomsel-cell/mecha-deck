@@ -10,7 +10,70 @@ Editable, offline HTML/CSS/SVG presentation components plus a deterministic Pyth
 
 [Mobile screenshot](examples/gallery-390.png) · [960px screenshot](examples/gallery-960.png) · [Sample PDF](examples/sample-deck.pdf)
 
+## Mulai di sini: tanpa terminal
+
+MechaDeck membantu menyusun presentasi HTML/PDF, **bukan PPTX**. Bagian ini hanya untuk **ChatGPT** dan **Microsoft Copilot** (bukan GitHub Copilot). Hasil lewat chat: pertanyaan kebutuhan, outline, dan pilihan ID layout. Chat tidak menjalankan `deck.py`; file HTML/PDF jadi butuh [runtime lokal](#quickstart).
+
+Prasyarat: browser, akun ChatGPT atau Microsoft Copilot, topik presentasi. Tidak perlu git, terminal, atau Python untuk outline. Bagikan hanya bahan publik atau yang boleh dibagikan; angka contoh bukan fakta. Menu dan batas di bawah diperiksa 2026-12-01 dan dapat berubah.
+
+### 1. Ambil file MechaDeck
+
+1. Buka [repositori MechaDeck](https://github.com/nexavatelkomsel-cell/mecha-deck.git) di browser.
+2. Klik tombol **Code**, lalu **Download ZIP**. Ini mengunduh folder, bukan memasang skill ke AI.
+3. Ekstrak ZIP melalui **Extract All/Ekstrak Semua**. Buka folder hasil ekstrak; pastikan terlihat `SKILL.md`, `catalog.json`, `docs`, `styles`, dan `assets`.
+4. Buka `index.html` dengan browser untuk melihat galeri. Simpan folder lengkap; jangan pindahkan HTML saja.
+5. Untuk chat cukup dua file: `SKILL.md` dan `docs/templates.md`. Buka masing-masing di halaman GitHub, lalu pakai tombol **Copy raw file** (salin teks) atau **Download raw file** (unduh satu file).
+
+### 2. ChatGPT: gunakan sebagai panduan Project
+
+Ini **instruksi dan file referensi Project**, bukan instalasi skill native atau jaminan eksekusi Python. Menu, unggahan, dan alat mengikuti paket serta pengaturan workspace; sumber resmi: [Projects](https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt).
+
+Batas paket per 2026-12-01 (FAQ unggahan file OpenAI): file per Project Free 5, Go/Plus 25, Pro/Business/Enterprise/Edu 40; akun Free maksimal 3 unggahan per hari. Dua file MechaDeck muat di semua paket tersebut.
+
+1. Masuk ke ChatGPT melalui browser. Di sidebar **Projects**, pilih **New project** (ikon +), beri nama `MechaDeck`, lalu buat project.
+2. Buka menu project **••• > Project settings > Instructions**. Tempel: `Ikuti panduan MechaDeck yang saya berikan. Tanyakan audiens, tujuan, outline, dan sumber data. Jangan mengarang angka. Jangan mengaku menjalankan Python, merender HTML, atau membuat PDF tanpa hasil alat yang nyata.`
+3. Tambahkan `SKILL.md` dan `docs/templates.md` sebagai file referensi project. Bila format ditolak atau kuota habis, buka kedua file di GitHub, salin teksnya, lalu tempel ke chat dalam beberapa pesan berlabel nama file. Tunggu sampai AI mengonfirmasi bahan terbaca. File yang dirujuk dari Markdown tidak otomatis ikut terbaca.
+4. Di chat dalam project, kirim prompt persis di bawah. Ganti topik/audiens bila perlu.
+5. Periksa hasil awal: pertanyaan kebutuhan, lalu outline 5 slide dengan pilihan layout dari panduan. Setujui outline sebelum meminta pengerjaan. Jika diminta file HTML/PDF, AI harus menyatakan alat/file runtime yang masih kurang, bukan memberikan klaim sukses palsu.
+
+```text
+Gunakan panduan MechaDeck yang saya berikan. Saya ingin 5 slide tentang rencana kegiatan komunitas untuk anggota baru. Tanyakan tujuan dan data yang belum ada; jangan mengarang angka. Usulkan outline dan ID layout dari docs/templates.md, lalu tunggu persetujuan saya. Jangan mengaku membuat HTML/PDF sebelum benar-benar menjalankan alat dan memberikan hasilnya.
+```
+
+Tidak melihat Projects? Mulai chat biasa, tempel instruksi langkah 2 serta teks panduan langkah 3, lalu kirim prompt yang sama; ulangi konteks saat pindah chat. Jangan mencari tombol upload ZIP universal. Custom GPT tidak diperlukan; akun personal tidak dapat membuat GPT baru. Skills native ChatGPT hanya untuk workspace Business/Enterprise/Healthcare/Edu yang memenuhi syarat dan berbeda dari langkah ini; lihat [rincian ChatGPT](docs/installation.md#chatgpt-distinguish-surfaces).
+
+### 3. Microsoft Copilot: gunakan panduan di chat
+
+Bagian ini untuk **Microsoft Copilot akun pribadi/consumer**, bukan GitHub Copilot. Tidak ada proses instalasi native `SKILL.md` consumer yang terverifikasi dari sumber resmi yang diperiksa; gunakan salin-tempel, bukan “Install skill ZIP”. Microsoft 365 Copilot akun kerja/sekolah memiliki izin, lisensi, dan menu tersendiri. Sumber serta langkah lampiran Microsoft 365: [rincian Copilot](docs/installation.md#microsoft-copilot-panduan-manual).
+
+1. Buka Microsoft Copilot di browser (`copilot.com`), masuk menggunakan akun pribadi, lalu mulai percakapan baru. Tautan resmi Microsoft ada di [rincian Copilot](docs/installation.md#microsoft-copilot-panduan-manual).
+2. Di GitHub, buka `SKILL.md`. Salin teksnya. Kirim pesan `Berikut panduan MechaDeck; baca sebagai instruksi kerja untuk percakapan ini:` lalu tempel teks tersebut. Lakukan hal sama untuk `docs/templates.md`, dengan label nama file. Pecah menjadi beberapa pesan jika terlalu panjang; jangan mengirim path lokal saja.
+3. Kirim prompt contoh pada bagian ChatGPT di atas. Tidak perlu mengetik slash command atau memasang Python untuk tahap outline.
+4. Hasil yang diharapkan: pertanyaan kebutuhan dan outline 5 slide beserta ID layout yang benar-benar ada dalam panduan. Jika panduan belum terbaca, kirim ulang bagian terkait; jangan terima ID rekaan.
+5. Sesudah outline disetujui, minta draf isi. Untuk deck MechaDeck HTML/PDF yang benar-benar dirender, gunakan folder lengkap dan [runtime lokal](#quickstart) atau bantuan operator. Chat yang menerima panduan saja belum menjalankan `deck.py`.
+
+Batas akun: halaman resmi perbandingan Copilot gratis tidak mencantumkan unggah file atau skills, jadi salin-tempel adalah jalur utama. Microsoft menerapkan batas pemakaian wajar tanpa angka publik. Copilot Microsoft 365 dapat memiliki fitur pembuatan PowerPoint sendiri; itu **bukan ekspor PPTX MechaDeck**. GitHub Copilot adalah alat coding terpisah, bukan akun/menu pemasangan pada langkah ini.
+
+### Kendala umum
+
+- **Unggah ditolak/menu berbeda:** periksa paket, batas unggahan, serta izin admin; gunakan salin-tempel teks publik, mulai dari `SKILL.md`. Jangan mengubah ekstensi ZIP agar terlihat seperti dokumen.
+- **Pesan batas/fitur hilang di Copilot:** batas pemakaian wajar, bukan galat; coba lagi nanti atau lanjutkan dengan salin-tempel.
+- **AI mengaku sudah membuat PDF/PPTX atau menjalankan Python:** minta bukti file/keluaran alat; tanpa bukti, anggap belum dibuat.
+- **AI tidak mengenal layout:** berikan teks `docs/templates.md`; untuk pekerjaan runtime tambahkan `catalog.json` dan seluruh file yang diperlukan. Unggahan satu Markdown tidak membawa folder lain.
+- **Tidak ada file unduhan/PDF:** minta AI menyebutkan alat yang tersedia. Outline atau kode dalam chat bukan bukti file berhasil dibuat; gunakan runtime lokal jika Python/Chromium tidak tersedia.
+- **HTML tanpa gaya/gambar:** ekstrak lengkap, buka dari folder aslinya; pertahankan `styles/` dan `assets/` pada lokasi relatifnya.
+
+### Agent lain
+
+- [Claude Code](docs/installation.md#claude-code-native-skill)
+- [Claude Desktop/Web](docs/installation.md#claude-desktopweb-uploaded-skills-or-reference-material)
+- [Codex](docs/installation.md#codex-native-skill-plus-local-execution)
+- [Hermes](docs/installation.md#hermes-active-profile-skill)
+- [Agent generik dan pemeliharaan](docs/installation.md#generic-agents-and-maintenance)
+
 ## Quickstart
+
+Opsional untuk operator yang ingin menghasilkan HTML/PDF secara lokal. Bukan syarat memakai panduan chat di atas. Jalankan perintah di terminal dari folder kit; hasil sukses yang dituju: `demo.html`, pemeriksaan tanpa error, lalu `demo.pdf`. Jangan lanjut bila perintah gagal.
 
 Python 3.10+ recommended; the verification environment used Python 3.13.5. Review `requirements.txt` before installing. Playwright and PyMuPDF are needed for browser editing/checks/PDF and privacy validation; stdlib suffices for catalog/basic layout editing/build.
 
@@ -79,7 +142,7 @@ The following are natural-language workflow aliases for an agent, **not Python s
 - `/mecha-deck revisi`: edit requested slides; preserve unrelated content.
 - `/mecha-deck rapikan`: check layout and propose targeted fixes.
 
-Native invocation syntax depends on the host: Claude Code can expose `/mecha-deck`, Codex uses `$mecha-deck`; generic chat can simply be asked to follow the uploaded instructions. The skill itself installs no execution tools. Chat web cannot read your local filesystem from a path in a prompt.
+Alias di atas adalah permintaan bahasa alami, bukan slash command universal. Gunakan sintaks native hanya pada host yang mendokumentasikannya; lihat tautan Agent lain. Panduan ini tidak memasang alat eksekusi. Chat web tidak dapat membaca folder lokal hanya dari path dalam prompt.
 
 ## Rebuild and checks
 
