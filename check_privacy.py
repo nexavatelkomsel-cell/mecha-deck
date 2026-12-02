@@ -40,7 +40,10 @@ def main():
             if altered != url:
                 assert strip_citations(altered) == altered
     failures=[]; count=pdfs=images=0
-    for path in ROOT.rglob('*'):
+    # Local runtimes are gitignored and excluded by package_kit's exact allowlist.
+    public_roots = [p for p in ROOT.iterdir() if p.name not in {'.git', '.venv', '.browsers', '__pycache__'}]
+    paths = (p for root in public_roots for p in (root.rglob('*') if root.is_dir() else [root]))
+    for path in paths:
         if not path.is_file():continue
         rel=path.relative_to(ROOT)
         if any(p in {'.git','__pycache__','dist'} for p in rel.parts):continue

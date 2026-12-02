@@ -1,6 +1,6 @@
 # MechaDeck
 
-Editable, offline HTML/CSS/SVG presentation components plus a deterministic Python CLI. Output is HTML or landscape 16:9 PDF, **not PPTX**. All sample labels and figures are fictional demonstration content, not business evidence. Replace them before presenting.
+Editable PowerPoint presentations plus offline HTML/CSS/SVG components and a deterministic Python CLI. **PPTX is the primary output**; HTML and landscape 16:9 PDF remain available. Native PPTX phase 1 covers cover, section, content, two-column, chart, timeline and closing layouts; the 31-family HTML gallery is separate. All sample labels and figures are fictional demonstration content, not business evidence. Replace them before presenting.
 
 ## Contents
 
@@ -12,7 +12,7 @@ Editable, offline HTML/CSS/SVG presentation components plus a deterministic Pyth
 
 ## Start here: no terminal needed
 
-MechaDeck helps you build HTML/PDF presentations, **not PPTX**. This section covers only **ChatGPT** and **Microsoft Copilot** (not GitHub Copilot). What you get through chat: questions about your needs, an outline and a choice of layout IDs. Chat does not run `deck.py`; finished HTML/PDF files need the [local runtime](#quickstart).
+MechaDeck builds editable PPTX locally, with optional semantic HTML/PDF exports. This section covers only **ChatGPT** and **Microsoft Copilot** (not GitHub Copilot). What you get through chat: questions about your needs, an outline and a choice of layout IDs. Chat does not run `deck.py`; finished HTML/PDF files need the [local runtime](#quickstart).
 
 You need: a web browser, a ChatGPT or Microsoft Copilot account and a presentation topic. You do not need git, a terminal or Python to get an outline. Share only public material or material you are allowed to share; sample figures are not facts. The menus and limits below were checked on 2026-12-01 and may change.
 
@@ -71,11 +71,39 @@ Account limits: Microsoft's official comparison page for free Copilot does not l
 - [Hermes](docs/installation.md#hermes-active-profile-skill)
 - [Generic agents and maintenance](docs/installation.md#generic-agents-and-maintenance)
 
+## PowerPoint editing and in-PowerPoint AI
+
+Use the local CLI for real file editing, including existing user `.pptx` files. Work on a copy and close it in PowerPoint first. `python-pptx==1.0.2` is required; password-protected, corrupt or unsupported Office packages are not guaranteed to open. Untouched shapes are retained, not rasterized. Save fidelity for advanced Office features is limited by python-pptx; inspect a copy in PowerPoint before replacing valuable originals.
+
+```sh
+python deck.py new demo.pptx --title 'Fictional workshop' --slides cover,section,content,chart,timeline,closing
+python deck.py --deck demo.pptx list
+# Use the shape ID printed by list, not its ordinal position:
+python deck.py --deck demo.pptx set-text 1 3 'Approved workshop title'
+python deck.py --deck demo.pptx add 3 two-column
+python deck.py --deck demo.pptx move 3 4
+python deck.py --deck demo.pptx remove 4
+python deck.py --deck demo.pptx theme all
+python deck.py --deck demo.pptx bg 1 blue-red
+python deck.py --deck demo.pptx export demo.html
+python deck.py --deck demo.pptx export demo.pdf
+```
+
+`new` without an output defaults to `deck.pptx`; an extensionless output gains `.pptx`. `list` shows slide positions and shape IDs. `set-text` replaces only the selected frame, retaining its first run style, not mixed formatting. `theme` applies Arial and a light gradient without deleting objects or changing shared masters; check contrast on existing content. `bg` supports `navy`, `blue-red`, `light`. New core slides fit the existing page size. Charts are native editable PowerPoint charts with embedded data; edit their data in PowerPoint, not through text replacement.
+
+Exports read the current PPTX, including text edits. HTML/PDF are **semantic approximations, not PowerPoint rendering**: chart data becomes a table; mixed runs, inherited styling, rotations, animation, notes, masters and complex shape geometry are not faithfully reproduced. Groups and cropped pictures are rejected. Other advanced objects may fail or lose visual fidelity; use PowerPoint's own export for faithful output. PDF uses HTML + Chromium and validates page count. PPTX does not require Chromium for editing. Optional `MECHA_RENDER_PYTHON` selects another Python executable with Playwright/PyMuPDF for PDF rendering.
+
+Copilot/Claude inside PowerPoint do not run this local `deck.py` through this guide. This is not an Office add-in, manifest, ribbon command or automatic skill installation. Use the AI interface available in your licensed PowerPoint installation; paste the following instructions with the relevant guide text. Available edits depend on that product/account; if it cannot perform an edit, use the local CLI above. Never treat a chat response as proof of an edited file.
+
+```text
+Follow MechaDeck on the open presentation. Preserve all unrelated slides, objects and verified content. Propose only the requested edits first. Prefer native editable text/shapes and native charts with editable data. Use Arial, readable contrast, aligned spacing and 16:9 for new presentations; preserve an existing presentation's size. Use navy or blue-red gradient backgrounds for cover/section/closing, a light gradient for content. No decorative left-edge vertical blue rails or generic accent stripes. Core layouts: cover, section, content, two-column, chart, timeline, closing. Never invent figures. Do not claim to run deck.py. State unsupported edits; save a separate PPTX copy first. PPTX is primary; use PowerPoint's own HTML/PDF options only where actually available, otherwise ask for the local CLI semantic export.
+```
+
 ## Quickstart
 
-Optional, for operators who want to generate HTML/PDF locally. Not required for the chat guide above. Run the commands in a terminal from the kit folder; a successful run produces `demo.html`, a check with no errors, then `demo.pdf`. Do not continue if a command fails.
+For local operators: install the runtime below, then run the PPTX workflow above. The HTML workflow below remains supported independently. Do not continue if a command fails.
 
-Python 3.10+ recommended; the verification environment used Python 3.13.5. Review `requirements.txt` before installing. Playwright and PyMuPDF are needed for browser editing/checks/PDF and privacy validation; stdlib suffices for catalog/basic layout editing/build.
+Python 3.10+ recommended; the verification environment used Python 3.13.5. Review `requirements.txt` before installing. python-pptx handles PPTX; Playwright/PyMuPDF handle browser editing/checks/PDF and privacy validation. Stdlib suffices for HTML catalog/basic layout editing/build.
 
 ```sh
 git clone https://github.com/nexavatelkomsel-cell/mecha-deck.git

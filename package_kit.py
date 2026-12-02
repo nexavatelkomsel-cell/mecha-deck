@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent
 
 def main():
     subprocess.run([sys.executable,str(ROOT/'check_privacy.py')],check=True)
-    names=['.gitignore','README.md','SKILL.md','requirements.txt','deck.py','variants.py','catalog.json','build_gallery.py','package_kit.py','check_runtime.py','check_privacy.py','check_skill.py','check_visual.py','index.html','cover-variants.html','example-deck.html','templates/components.html']
+    names=['.gitignore','README.md','SKILL.md','requirements.txt','deck.py','deck_pptx.py','check_pptx.py','variants.py','catalog.json','build_gallery.py','package_kit.py','check_runtime.py','check_privacy.py','check_skill.py','check_visual.py','index.html','cover-variants.html','example-deck.html','templates/components.html']
     names += [str(p.relative_to(ROOT)) for directory in ['styles','assets','docs','examples'] for p in (ROOT/directory).rglob('*') if p.is_file() and p.suffix in {'.css','.js','.svg','.json','.md','.png','.pdf'}]
     files=[ROOT/n for n in sorted(set(names)) if (ROOT/n).is_file()]
     assert all(not p.is_symlink() and '.bak' not in p.name for p in files)

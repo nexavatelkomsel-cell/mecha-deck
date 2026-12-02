@@ -32,7 +32,7 @@ Project instructions are not a native skill. Native ChatGPT Skills (Plugins > Sk
 
 A Custom GPT is not a beginner route: creating new GPTs is not available on personal accounts (Free/Go/Plus/Pro), and GPTs are scheduled to be retired on 11 December 2026 with migration to plugins. In older GPTs that can still be edited, behaviour rules go in **Instructions** and reference files go in **Knowledge**, which is not a Python environment. Check the official sources before following older guides.
 
-Uploading only `SKILL.md` does not install Python/Chromium, does not bring the CSS/SVG files and does not prove rendering worked. If the tools are not available, continue with the outline/text draft or ask an operator to run the local CLI. MechaDeck runtime output is HTML/PDF, not PPTX.
+Uploading only `SKILL.md` does not install Python/Chromium, does not bring the CSS/SVG files and does not prove rendering worked. If the tools are not available, continue with the outline/text draft or ask an operator to run the local CLI. MechaDeck runtime output is primarily PPTX, with semantic HTML/PDF exports; chat alone does not run it. See the [PowerPoint workflow](../README.md#powerpoint-editing-and-in-powerpoint-ai).
 
 Sources: [Projects](https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt), [GPT Knowledge](https://help.openai.com/en/articles/8843948-knowledge-in-gpts), [Codex skills](https://developers.openai.com/codex/skills/).
 
@@ -60,7 +60,7 @@ The consumer route deliberately uses copy and paste: it does not assume an attac
 3. Write the behaviour rules in your message: `Follow the MechaDeck guide I provide; do not make up data or claim execution without tool output.` Send the README starter prompt. The first result is still an outline, not a verified deck.
 4. If the menu is missing, follow your admin's policy or use public text you are allowed to share; do not try to bypass organisational restrictions. For MechaDeck HTML/PDF, run the complete runtime in a permitted environment and then check the result.
 
-An attached document is not an executable skill; it does not automatically register `/mecha-deck`, install dependencies or open the local filesystem. Microsoft 365's own PowerPoint capabilities do not change MechaDeck's limits: runtime export is HTML/PDF only, not PPTX. The Microsoft guidance above was checked on 2026-12-01; product and menu names are changing, so follow what your screen and account notices show.
+An attached document is not an executable skill; it does not automatically register `/mecha-deck`, install dependencies or open the local filesystem. Microsoft 365's own PowerPoint capabilities are separate from MechaDeck's local PPTX runtime. Copilot/Claude inside PowerPoint cannot execute this guide's local CLI; use the [copy-paste layout instructions and local editing route](../README.md#powerpoint-editing-and-in-powerpoint-ai), not an invented add-in installation. The Microsoft guidance above was checked on 2026-12-01; product and menu names are changing, so follow what your screen and account notices show.
 
 ## Hermes: active-profile skill
 

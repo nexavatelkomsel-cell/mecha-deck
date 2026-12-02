@@ -462,8 +462,8 @@ def main(argv=None):
     ap.add_argument('--deck', default=str(ROOT / 'example-deck.html'), help='file deck HTML (default example-deck.html)')
     sp = ap.add_subparsers(dest='cmd', required=True)
     x = sp.add_parser('new', help='rakit deck baru dari template')
-    x.add_argument('out'); x.add_argument('--title'); x.add_argument('--cover', default='v1')
-    x.add_argument('--bg', default='default'); x.add_argument('--slides', default='C06,C13,C02')
+    x.add_argument('out', nargs='?', default='deck.pptx'); x.add_argument('--title'); x.add_argument('--cover', default='v1')
+    x.add_argument('--bg', default='default'); x.add_argument('--slides')
     x.add_argument('--force', action='store_true')
     sp.add_parser('list', help='daftar slide')
     x = sp.add_parser('cover', help='ganti cover'); x.add_argument('version')
@@ -479,8 +479,24 @@ def main(argv=None):
     x = sp.add_parser('pdf', help='ekspor PDF 16:9'); x.add_argument('out', nargs='?')
     sp.add_parser('catalog', help='ID valid')
     sp.add_parser('zip', help='package_kit.py')
+    x = sp.add_parser('theme', help='PPTX: Arial + light gradient; preserves slide objects')
+    x.add_argument('target', nargs='?', default='all')
+    x = sp.add_parser('export', help='PPTX semantic export, not a PowerPoint render')
+    x.add_argument('out')
     a = ap.parse_args(argv)
     sys.path.insert(0, str(ROOT))
+    pptx_mode = (a.cmd == 'new' and Path(a.out).suffix.lower() in ('', '.pptx')) or (a.cmd != 'new' and Path(a.deck).suffix.lower() == '.pptx')
+    if pptx_mode:
+        try:
+            import deck_pptx
+            deck_pptx.dispatch(a)
+        except (ValueError, OSError, ImportError, KeyError) as e:
+            fail(str(e))
+        return
+    if a.cmd == 'new':
+        a.slides = a.slides or 'C06,C13,C02'
+    if a.cmd in ('export', 'theme'):
+        fail('This command requires --deck FILE.pptx')
     globals()['cmd_' + a.cmd.replace('-', '_')](a)
 
 

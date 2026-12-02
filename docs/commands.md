@@ -19,6 +19,26 @@ Run from the kit with its Python environment activated. `python deck.py --help` 
 | catalog | `catalog` | Prints valid template IDs, cover choices, backgrounds. |
 | zip | `zip` | Runs allowlist package builder and privacy scan; runtime kit, not external decks. |
 
+## PPTX primary workflow
+
+`new [OUT]` defaults to `deck.pptx`; extensionless output gains `.pptx`. Supply `.html` explicitly for the legacy gallery workflow below. PPTX needs python-pptx, not Chromium, for editing. Native layout names: `cover,section,content,two-column,chart,timeline,closing`; default is six slides excluding two-column. The 31-family HTML catalog remains separate.
+
+| PPTX command | Behavior |
+|---|---|
+| `new deck.pptx --title TITLE --slides cover,content,closing` | Native shapes/text, Arial, 16:9, gradient background; existing output requires `--force`. |
+| `--deck file.pptx list` | Slide positions plus stable per-slide shape IDs, names and text. |
+| `--deck file.pptx set-text N SHAPE_ID TEXT` | Replaces selected text frame only; retains first run style, flattens mixed formatting. |
+| `--deck file.pptx add POS two-column` | Inserts core layout at 1..N+1, scaled to existing page size. |
+| `--deck file.pptx remove N` / `move SRC DST` | Removes/reorders slides; at least one must remain. |
+| `--deck file.pptx theme all` / `theme N` | Arial + light gradient; retains shapes and shared masters. Check contrast afterwards. |
+| `--deck file.pptx bg all navy` / `bg N blue-red` | Gradient background only; valid names navy, blue-red, light. |
+| `--deck file.pptx export out.html` / `export out.pdf` | Semantic approximation from current PPTX; chart data becomes tables. |
+| `--deck file.pptx pdf [OUT]` | Same semantic PDF route; default source stem + .pdf. |
+
+Work on a copy of user files. Untouched slide objects are not rasterized/replaced; advanced Office feature round-trip fidelity depends on python-pptx. Password-protected/corrupt packages may fail. Selected frame formatting is intentionally simplified. `theme` is local font/background styling, not a replacement of the Office theme/master. Native chart data remains editable in PowerPoint; no CLI data-edit command. HTML-only commands (`cover`, `variant`, `order`, `check`) are not PPTX commands.
+
+HTML/PDF are NOT PowerPoint renders: inherited styles, masters, complex shapes, mixed runs, rotation, notes and animations lack full fidelity; groups/cropped pictures are rejected. Prefer PowerPoint export for exact rendering. PDF requires Playwright/Chromium/PyMuPDF and checks page count; `MECHA_RENDER_PYTHON` optionally selects another browser-equipped interpreter. Run `python check_pptx.py`; inspect HTML previews and reopen the PPTX in PowerPoint. See [in-PowerPoint instructions](../README.md#powerpoint-editing-and-in-powerpoint-ai).
+
 ## Example workflow
 
 ```sh
